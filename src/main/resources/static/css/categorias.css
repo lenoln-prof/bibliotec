@@ -135,3 +135,16 @@ td.acoes .botao { margin-right: .3rem; }
     border-color: #b3402a;
     background: #fdf1ef;
 }
+
+.formulario input[type=number],
+.formulario select {
+    width: 100%;
+    padding: .55rem;
+    font: inherit;
+    border: 2px solid var(--madeira);
+    background: #fff;
+}
+.formulario select.campo-erro {
+    border-color: #b3402a;
+    background: #fdf1ef;
+}
