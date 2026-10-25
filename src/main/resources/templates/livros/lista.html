@@ -13,6 +13,14 @@
     <a class="botao botao-secundario" th:href="@{/categorias}">Categorias</a>
 </p>
 
+<form class="busca" method="get" th:action="@{/livros}">
+    <input type="text" name="titulo" th:value="${titulo}" placeholder="Buscar por título">
+    <button type="submit" class="botao">Buscar</button>
+    <a class="botao botao-secundario" th:href="@{/livros}">Limpar</a>
+</form>
+
+<p class="vazio" th:if="${#lists.isEmpty(livros)}">Nenhum livro encontrado.</p>
+
 <p class="mensagem" th:if="${mensagem}" th:text="${mensagem}">Mensagem</p>
 
 <table>
@@ -25,6 +33,7 @@
         <th scope="col">ISBN</th>
         <th scope="col">Categoria</th>
         <th scope="col">Disponíveis</th>
+        <th scope="col">Ações</th>
     </tr>
     </thead>
     <tbody>
@@ -36,9 +45,29 @@
         <td th:text="${livro.categoria.nome}">Categoria</td>
         <td th:text="|${livro.quantidadeDisponivel} de ${livro.quantidadeTotal}|">
             3 de 3</td>
+        <td class="acoes">
+            <a class="botao botao-pequeno" th:href="@{/livros/{id}/editar(id=${livro.id})}">Editar</a>
+            <form class="excluir" method="post"
+                  th:action="@{/livros/{id}/excluir(id=${livro.id})}"
+                  th:data-titulo="${livro.titulo}">
+                <button type="submit" class="botao botao-pequeno botao-perigo">
+                    Excluir
+                </button>
+            </form>
+        </td>
+
     </tr>
     </tbody>
 </table>
-
+<script>
+    document.querySelectorAll('form.excluir').forEach(function (formulario) {
+        formulario.addEventListener('submit', function (evento) {
+            var titulo = formulario.dataset.titulo;
+            if (!confirm('Excluir a livro "' + titulo + '"?')) {
+                evento.preventDefault();
+            }
+        });
+    });
+</script>
 </body>
 </html>

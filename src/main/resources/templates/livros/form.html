@@ -43,9 +43,9 @@
     <label for="categoria">Categoria</label>
     <select id="categoria" th:field="*{categoria.id}" th:errorclass="campo-erro">
         <option value="">Selecione...</option>
-        <option th:each="c : ${categorias}"
-                th:value="${c.id}"
-                th:text="${c.nome}">Romance</option>
+        <option th:each="categoria : ${categorias}"
+                th:value="${categoria.id}"
+                th:text="${categoria.nome}">Romance</option>
     </select>
     <p class="erro" th:if="${#fields.hasErrors('categoria.id')}"
        th:errors="*{categoria.id}">Erro na categoria</p>
