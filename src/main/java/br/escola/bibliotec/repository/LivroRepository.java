@@ -14,4 +14,6 @@ public interface LivroRepository extends JpaRepository<Livro, Long> {
     List<Livro> findByCategoriaIdOrderByTituloAsc(Long categoriaId);
 
     Optional<Livro> findByIsbn(String isbn);
+
+    boolean existsByCategoriaId(Long categoriaId);
 }

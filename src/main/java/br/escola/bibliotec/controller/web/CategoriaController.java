@@ -66,6 +66,10 @@ public class CategoriaController {
     @PostMapping("/{id}/excluir")
     public String excluir(@PathVariable Long id,
                           RedirectAttributes redirectAttributes){
+        if (categoriaService.possuiLivros(id)) {
+            redirectAttributes.addFlashAttribute("erro", "Não é possível excluir: existem livros nesta categoria.");
+            return  "redirect:/categorias";
+        }
         categoriaService.excluir(id);
         redirectAttributes.addFlashAttribute("mensagem", "Categoria excluída com sucesso!");
         return  "redirect:/categorias";
