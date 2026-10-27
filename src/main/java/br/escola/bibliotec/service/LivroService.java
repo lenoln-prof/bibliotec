@@ -43,10 +43,15 @@ public class LivroService {
         livroRepository.deleteById(id);
     }
 
-    public List<Livro> buscar(String titulo) {
-        if (titulo == null || titulo.isBlank()) {
+    public List<Livro> buscar(String titulo, Long categoriaId) {
+        if (categoriaId != null){
+            return livroRepository.findByCategoriaIdOrderByTituloAsc(categoriaId);
+        }
+
+        if ((titulo == null || titulo.isBlank())) {
             return listarTodos();
         }
+
         return livroRepository.findByTituloContainingIgnoreCaseOrderByTituloAsc(titulo.trim());
     }
 

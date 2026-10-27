@@ -35,7 +35,7 @@
        th:errors="*{anoPublicacao}">Erro no ano</p>
 
     <label for="quantidadeTotal">Quantidade de exemplares</label>
-    <input type="number" id="quantidadeTotal" th:field="*{quantidadeTotal}"
+    <input id="quantidadeTotal" th:field="*{quantidadeTotal}"
            th:errorclass="campo-erro">
     <p class="erro" th:if="${#fields.hasErrors('quantidadeTotal')}"
        th:errors="*{quantidadeTotal}">Erro na quantidade</p>

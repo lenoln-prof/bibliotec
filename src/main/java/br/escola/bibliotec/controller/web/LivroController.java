@@ -26,9 +26,11 @@ public class LivroController {
     }
 
     @GetMapping
-    public String listar(@RequestParam(required = false) String titulo, Model model) {
-        model.addAttribute("livros", livroService.buscar(titulo));
+    public String listar(@RequestParam(required = false) String titulo, @RequestParam(required = false) Long categoriaId, Model model) {
+        model.addAttribute("livros", livroService.buscar(titulo, categoriaId));
         model.addAttribute("titulo", titulo);
+        model.addAttribute("categorias", categoriaService.listarTodas());
+        model.addAttribute("categoriaId", categoriaId);
         return "livros/lista";
     }
 

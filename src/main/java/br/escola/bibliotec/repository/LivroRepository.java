@@ -11,5 +11,7 @@ public interface LivroRepository extends JpaRepository<Livro, Long> {
 
     List<Livro> findByTituloContainingIgnoreCaseOrderByTituloAsc(String titulo);
 
+    List<Livro> findByCategoriaIdOrderByTituloAsc(Long categoriaId);
+
     Optional<Livro> findByIsbn(String isbn);
 }

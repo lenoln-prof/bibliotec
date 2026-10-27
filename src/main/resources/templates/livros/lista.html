@@ -15,9 +15,19 @@
 
 <form class="busca" method="get" th:action="@{/livros}">
     <input type="text" name="titulo" th:value="${titulo}" placeholder="Buscar por título">
+    <label for="categoria"></label>
+    <select id="categoria" name="categoriaId">
+        <option value="">Todas as categorias</option>
+        <option th:each="categoria : ${categorias}"
+                th:selected="${categoria.id == categoriaId}"
+                th:value="${categoria.id}"
+                th:text="${categoria.nome}">Romance</option>
+    </select>
     <button type="submit" class="botao">Buscar</button>
     <a class="botao botao-secundario" th:href="@{/livros}">Limpar</a>
+
 </form>
+
 
 <p class="vazio" th:if="${#lists.isEmpty(livros)}">Nenhum livro encontrado.</p>
 
