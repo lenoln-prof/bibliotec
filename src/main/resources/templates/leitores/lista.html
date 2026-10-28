@@ -1,0 +1,34 @@
+<head th:replace="~{fragments/layout :: cabeca('Leitores')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu('leitores')}"></nav>
+<h1>Leitores da biblioteca</h1>
+<p class="barra">
+    <a class="botao" th:href="@{/leitores/novo}">Novo leitor</a>
+</p>
+
+<p class="mensagem" th:if="${mensagem}" th:text="${mensagem}">Mensagem</p>
+<p class="vazio" th:if="${#lists.isEmpty(leitores)}">Nenhum leitor cadastrado.</p>
+
+<table th:unless="${#lists.isEmpty(leitores)}">
+    <caption>Leitores cadastrados no BiblioTec</caption>
+    <thead>
+    <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Nome</th>
+        <th scope="col">Matrícula</th>
+        <th scope="col">E-mail</th>
+        <th scope="col">Tipo</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="leitor : ${leitores}">
+        <td th:text="${leitor.id}">1</td>
+        <td th:text="${leitor.nome}">Nome de exemplo</td>
+        <td th:text="${leitor.matricula}">2026001</td>
+        <td th:text="${leitor.email}">leitor@escola.br</td>
+        <td th:text="${leitor.tipo.rotulo}">Aluno</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
