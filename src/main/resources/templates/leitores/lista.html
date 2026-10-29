@@ -5,9 +5,22 @@
 <p class="barra">
     <a class="botao" th:href="@{/leitores/novo}">Novo leitor</a>
 </p>
+<form class="busca" method="get" th:action="@{/leitores}">
+    <input type="text" name="nome" th:value="${nome}" placeholder="Buscar por nome">
+    <select id="tipo" name="tipo">
+        <option value="">Tipos</option>
+        <option th:each="t : ${tipos}"
+                th:value="${t}"
+                th:selected="${t == tipo}"
+                th:text="${t.rotulo}">Aluno</option>
+    </select>
 
+    <button type="submit" class="botao">Buscar</button>
+    <a class="botao botao-secundario" th:href="@{/leitores}">Limpar</a>
+
+</form>
 <p class="mensagem" th:if="${mensagem}" th:text="${mensagem}">Mensagem</p>
-<p class="vazio" th:if="${#lists.isEmpty(leitores)}">Nenhum leitor cadastrado.</p>
+<p class="vazio" th:if="${#lists.isEmpty(leitores)}">Nenhum leitor encontrado.</p>
 
 <table th:unless="${#lists.isEmpty(leitores)}">
     <caption>Leitores cadastrados no BiblioTec</caption>
@@ -18,6 +31,7 @@
         <th scope="col">Matrícula</th>
         <th scope="col">E-mail</th>
         <th scope="col">Tipo</th>
+        <th scope="col">Ações</th>
     </tr>
     </thead>
     <tbody>
@@ -27,8 +41,28 @@
         <td th:text="${leitor.matricula}">2026001</td>
         <td th:text="${leitor.email}">leitor@escola.br</td>
         <td th:text="${leitor.tipo.rotulo}">Aluno</td>
+        <td class="acoes">
+            <a class="botao botao-pequeno" th:href="@{/leitores/{id}/editar(id=${leitor.id})}">Editar</a>
+            <form class="excluir" method="post"
+                  th:action="@{/leitores/{id}/excluir(id=${leitor.id})}"
+                  th:data-nome="${leitor.nome}">
+                <button type="submit" class="botao botao-pequeno botao-perigo">
+                    Excluir
+                </button>
+            </form>
+        </td>
     </tr>
     </tbody>
 </table>
+<script>
+    document.querySelectorAll('form.excluir').forEach(function (formulario) {
+        formulario.addEventListener('submit', function (evento) {
+            var nome = formulario.dataset.nome;
+            if (!confirm('Excluir o leitor "' + nome + '"?')) {
+                evento.preventDefault();
+            }
+        });
+    });
+</script>
 </body>
 </html>

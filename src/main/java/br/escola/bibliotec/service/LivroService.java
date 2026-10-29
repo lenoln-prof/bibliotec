@@ -1,6 +1,5 @@
 package br.escola.bibliotec.service;
 
-import br.escola.bibliotec.model.Categoria;
 import br.escola.bibliotec.model.Livro;
 import br.escola.bibliotec.repository.LivroRepository;
 import org.springframework.stereotype.Service;
