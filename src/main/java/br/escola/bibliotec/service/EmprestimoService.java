@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @Service
@@ -56,7 +57,7 @@ public class EmprestimoService {
                 .countByLeitorIdAndStatus(leitorId, StatusEmprestimo.ATIVO);
         if (ativos >= LIMITE_ATIVOS) {
             throw new RegraNegocioException(
-                    "Limite de " + LIMITE_ATIVOS + " empréstimos ativos atingido");
+                    "Limite de empréstimos atingido para " + leitor.getNome());
         }
 
         // Só depois de validar tudo, alteramos os dados
@@ -70,6 +71,25 @@ public class EmprestimoService {
         emprestimo.setDataEmprestimo(hoje);
         emprestimo.setDataPrevistaDevolucao(hoje.plusDays(PRAZO_EM_DIAS)); // RN03
         emprestimo.setStatus(StatusEmprestimo.ATIVO);
+        emprestimoRepository.save(emprestimo);
+    }
+
+    @Transactional
+    public void devolver(Long id) {
+
+        Emprestimo emprestimo = emprestimoRepository.findById(id)
+                .orElseThrow(() -> new RegraNegocioException("Empréstimo inválido."));
+
+        if (emprestimo.getStatus().equals(StatusEmprestimo.DEVOLVIDO)) {
+            throw new RegraNegocioException("Empréstimo devolvido dia: " + emprestimo.getDataDevolucao().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+        }
+
+        emprestimo.getLivro().setQuantidadeDisponivel(emprestimo.getLivro().getQuantidadeDisponivel() + 1);
+        livroRepository.save(emprestimo.getLivro());
+
+        LocalDate hoje = LocalDate.now();
+        emprestimo.setDataDevolucao(hoje);
+        emprestimo.setStatus(StatusEmprestimo.DEVOLVIDO);
         emprestimoRepository.save(emprestimo);
     }
 }

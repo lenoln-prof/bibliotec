@@ -56,6 +56,20 @@ public class EmprestimoController {
         }
     }
 
+    @PostMapping("/{id}/devolver")
+    public String devolver(@PathVariable Long id,
+                            RedirectAttributes redirectAttributes) {
+        try {
+            emprestimoService.devolver(id);
+            redirectAttributes.addFlashAttribute("mensagem",
+                    "Devolução realizada com sucesso!");
+            return "redirect:/emprestimos";
+        } catch (RegraNegocioException ex) {
+            redirectAttributes.addFlashAttribute("erro", ex.getMessage());
+            return "redirect:/emprestimos";
+        }
+    }
+
     private void carregarOpcoes(Model model) {
         model.addAttribute("livros", livroService.listarTodos());
         model.addAttribute("leitores", leitorService.listarTodos());

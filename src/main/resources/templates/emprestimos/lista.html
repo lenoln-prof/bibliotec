@@ -6,7 +6,7 @@
     <a class="botao" th:href="@{/emprestimos/novo}">Novo empréstimo</a>
 </p>
 <p class="mensagem" th:if="${mensagem}" th:text="${mensagem}">Mensagem</p>
-<p class="erro" th:if="${erro}" th:text="${erro}">Erro</p>
+<p class="mensagem mensagem-erro"  th:if="${erro}" th:text="${erro}">Erro</p>
 <p class="vazio" th:if="${#lists.isEmpty(emprestimos)}">Nenhum empréstimo registrado.</p>
 
 <table th:unless="${#lists.isEmpty(emprestimos)}">
@@ -33,10 +33,30 @@
         <td th:text="${e.dataDevolucao != null} ? ${#temporals.format(e.dataDevolucao, 'dd/MM/yyyy')} : '—'">—</td>
         <td th:text="${e.status.rotulo}">Ativo</td>
         <td class="acoes">
-            <!-- Botão Devolver: parte autônoma do Bloco 3 -->
+            <form class="devolver" method="post"
+                  th:action="@{/emprestimos/{id}/devolver(id=${e.id})}"
+                  th:data-leitor="${e.leitor.nome}"
+                  th:data-livro="${e.livro.titulo}"
+                  th:if="${e.status.equals(e.status.ATIVO)}"
+            >
+                <button type="submit" class="botao botao-pequeno">
+                    Devolver
+                </button>
+            </form>
         </td>
     </tr>
     </tbody>
 </table>
+<script>
+    document.querySelectorAll('form.devolver').forEach(function (formulario) {
+        formulario.addEventListener('submit', function (evento) {
+            var leitor = formulario.dataset.leitor;
+            var livro = formulario.dataset.livro;
+            if (!confirm('Realizar devolução para ' + leitor + " do livro " + livro + "?")) {
+                evento.preventDefault();
+            }
+        });
+    });
+</script>
 </body>
 </html>
