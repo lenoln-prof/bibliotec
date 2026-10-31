@@ -5,8 +5,9 @@
 <p class="barra">
     <a class="botao" th:href="@{/emprestimos/novo}">Novo empréstimo</a>
 </p>
+
+<p class="mensagem mensagem-erro" th:if="${erro}" th:text="${erro}">Erro</p>
 <p class="mensagem" th:if="${mensagem}" th:text="${mensagem}">Mensagem</p>
-<p class="mensagem mensagem-erro"  th:if="${erro}" th:text="${erro}">Erro</p>
 <p class="vazio" th:if="${#lists.isEmpty(emprestimos)}">Nenhum empréstimo registrado.</p>
 
 <table th:unless="${#lists.isEmpty(emprestimos)}">

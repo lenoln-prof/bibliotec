@@ -8,7 +8,8 @@ import java.time.LocalDate;
 @Table(name = "emprestimo")
 public class Emprestimo {
 
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @ManyToOne(optional = false)

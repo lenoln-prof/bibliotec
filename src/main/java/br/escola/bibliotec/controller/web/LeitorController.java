@@ -1,5 +1,6 @@
 package br.escola.bibliotec.controller.web;
 
+import br.escola.bibliotec.exception.RegraNegocioException;
 import br.escola.bibliotec.model.Leitor;
 import br.escola.bibliotec.model.TipoLeitor;
 import br.escola.bibliotec.service.LeitorService;
@@ -10,6 +11,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.util.List;
 import java.util.Optional;
 
 @Controller
@@ -27,11 +29,14 @@ public class LeitorController {
             @RequestParam(required = false) TipoLeitor tipo,
             Model model) {
 
+        List<Leitor> leitores = leitorService.buscar(nome, tipo);
+
         model.addAttribute("nome", nome);
         model.addAttribute("tipos", tipos());
         model.addAttribute("tipo", tipo);
+        model.addAttribute("quantidade", leitorService.emprestimosAtivos(leitores));
 
-        model.addAttribute("leitores", leitorService.buscar(nome, tipo));
+        model.addAttribute("leitores", leitores);
 
         return "leitores/lista";
     }
@@ -78,10 +83,14 @@ public class LeitorController {
 
     @PostMapping("/{id}/excluir")
     public String excluir(@PathVariable Long id,
-                          RedirectAttributes redirectAttributes){
-        leitorService.excluir(id);
-        redirectAttributes.addFlashAttribute("mensagem", "Leitor excluído com sucesso!");
-        return  "redirect:/leitores";
+                          RedirectAttributes redirectAttributes) {
+        try {
+            leitorService.excluir(id);
+            redirectAttributes.addFlashAttribute("mensagem", "Leitor excluído com sucesso!");
+            return "redirect:/leitores";
+        } catch (RegraNegocioException ex) {
+            redirectAttributes.addFlashAttribute("erro", ex.getMessage());
+            return "redirect:/leitores";
+        }
     }
-
 }

@@ -22,10 +22,9 @@
 
 </form>
 
-
-<p class="vazio" th:if="${#lists.isEmpty(livros)}">Nenhum livro encontrado.</p>
-
+<p class="mensagem mensagem-erro"  th:if="${erro}" th:text="${erro}">Erro</p>
 <p class="mensagem" th:if="${mensagem}" th:text="${mensagem}">Mensagem</p>
+<p class="vazio" th:if="${#lists.isEmpty(livros)}">Nenhum livro encontrado.</p>
 
 <table>
     <caption>Livros cadastrados no BiblioTec</caption>
@@ -59,7 +58,6 @@
                 </button>
             </form>
         </td>
-
     </tr>
     </tbody>
 </table>

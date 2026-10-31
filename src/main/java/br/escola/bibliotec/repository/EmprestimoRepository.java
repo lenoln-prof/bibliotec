@@ -11,4 +11,8 @@ public interface EmprestimoRepository extends JpaRepository<Emprestimo, Long> {
     List<Emprestimo> findAllByOrderByDataEmprestimoDescIdDesc();
 
     long countByLeitorIdAndStatus(Long leitorId, StatusEmprestimo status);
+
+    boolean existsByLeitorId(Long leitorId);
+
+    boolean existsByLivroId(Long livroId);
 }

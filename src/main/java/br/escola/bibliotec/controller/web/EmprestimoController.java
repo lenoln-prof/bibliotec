@@ -58,7 +58,7 @@ public class EmprestimoController {
 
     @PostMapping("/{id}/devolver")
     public String devolver(@PathVariable Long id,
-                            RedirectAttributes redirectAttributes) {
+                           RedirectAttributes redirectAttributes) {
         try {
             emprestimoService.devolver(id);
             redirectAttributes.addFlashAttribute("mensagem",
@@ -71,7 +71,7 @@ public class EmprestimoController {
     }
 
     private void carregarOpcoes(Model model) {
-        model.addAttribute("livros", livroService.listarTodos());
+        model.addAttribute("livros", livroService.listarDisponiveis());
         model.addAttribute("leitores", leitorService.listarTodos());
     }
 }
