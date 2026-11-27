@@ -13,6 +13,7 @@
 </p>
 
 <p class="mensagem" th:if="${mensagem}" th:text="${mensagem}">Mensagem</p>
+<p class="mensagem mensagem-erro" th:if="${erro}" th:text="${erro}">Erro: Mensagem</p>
 <table>
     <caption>Categorias cadastradas no BiblioTec</caption>
 

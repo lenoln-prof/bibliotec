@@ -2,6 +2,7 @@ package br.escola.bibliotec.service;
 
 import br.escola.bibliotec.model.Categoria;
 import br.escola.bibliotec.repository.CategoriaRepository;
+import br.escola.bibliotec.repository.LivroRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -11,9 +12,11 @@ import java.util.Optional;
 public class CategoriaService {
 
     private final CategoriaRepository categoriaRepository;
+    private final LivroRepository livroRepository;
 
-    public CategoriaService(CategoriaRepository categoriaRepository) {
+    public CategoriaService(CategoriaRepository categoriaRepository, LivroRepository livroRepository) {
         this.categoriaRepository = categoriaRepository;
+        this.livroRepository = livroRepository;
     }
 
     public List<Categoria> listarTodas() {
@@ -42,5 +45,11 @@ public class CategoriaService {
         return categoriaRepository.findByNomeIgnoreCase(nome).filter(
                 existe -> !existe.getId().equals(categoria.getId())
                 ).isPresent();
+    }
+
+    public boolean possuiLivros(Long id){
+        System.out.println(id);
+
+        return livroRepository.existsByCategoriaId(id);
     }
 }
