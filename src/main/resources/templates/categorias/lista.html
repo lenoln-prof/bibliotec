@@ -1,12 +1,6 @@
-<!DOCTYPE html>
-<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Categorias | BiblioTec</title>
-    <link rel="stylesheet" th:href="@{/css/categorias.css}" href="../../static/css/categorias.css">
-</head>
+<head th:replace="~{fragments/layout :: cabeca('Categorias')}"></head>
 <body>
+<nav th:replace="~{fragments/layout :: menu('categorias')}"></nav>
 <h1>Categorias da biblioteca</h1>
 <p class="barra">
     <a class="botao" th:href="@{/categorias/nova}">Nova categoria</a>

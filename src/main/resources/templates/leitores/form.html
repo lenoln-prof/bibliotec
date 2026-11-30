@@ -1,0 +1,36 @@
+<head th:replace="~{fragments/layout :: cabeca('Leitores')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu('leitores')}"></nav>
+<h1>Novo leitor</h1>
+
+<form class="formulario" th:action="@{/leitores}" th:object="${leitor}" method="post">
+    <input type="hidden" th:field="*{id}">
+
+    <label for="nome">Nome</label>
+    <input type="text" id="nome" th:field="*{nome}" th:errorclass="campo-erro">
+    <p class="erro" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}">Erro no nome</p>
+
+    <label for="matricula">Matrícula</label>
+    <input type="text" id="matricula" th:field="*{matricula}" th:errorclass="campo-erro">
+    <p class="erro" th:if="${#fields.hasErrors('matricula')}" th:errors="*{matricula}">Erro na matrícula</p>
+
+    <label for="email">E-mail (opcional)</label>
+    <input type="text" id="email" th:field="*{email}" th:errorclass="campo-erro">
+    <p class="erro" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Erro no e-mail</p>
+
+    <label for="tipo">Tipo</label>
+    <select id="tipo" th:field="*{tipo}" th:errorclass="campo-erro">
+        <option value="">Selecione...</option>
+        <option th:each="t : ${tipos}"
+                th:value="${t}"
+                th:text="${t.rotulo}">Aluno</option>
+    </select>
+    <p class="erro" th:if="${#fields.hasErrors('tipo')}" th:errors="*{tipo}">Erro no tipo</p>
+
+    <div class="acoes">
+        <button type="submit" class="botao">Salvar</button>
+        <a class="botao botao-secundario" th:href="@{/leitores}">Cancelar</a>
+    </div>
+</form>
+</body>
+</html>
