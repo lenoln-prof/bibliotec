@@ -1,6 +1,9 @@
 package br.escola.bibliotec.service;
 
+import br.escola.bibliotec.exception.RegraNegocioException;
+import br.escola.bibliotec.model.Categoria;
 import br.escola.bibliotec.model.Livro;
+import br.escola.bibliotec.repository.EmprestimoRepository;
 import br.escola.bibliotec.repository.LivroRepository;
 import org.springframework.stereotype.Service;
 
@@ -11,13 +14,19 @@ import java.util.Optional;
 public class LivroService {
 
     private final LivroRepository livroRepository;
+    private final EmprestimoRepository emprestimoRepository;
 
-    public LivroService(LivroRepository livroRepository) {
+    public LivroService(LivroRepository livroRepository, EmprestimoRepository emprestimoRepository) {
         this.livroRepository = livroRepository;
+        this.emprestimoRepository = emprestimoRepository;
     }
 
     public List<Livro> listarTodos() {
         return livroRepository.findAllByOrderByTituloAsc();
+    }
+
+    public List<Livro> listarDisponiveis() {
+        return livroRepository.findByQuantidadeDisponivelIsGreaterThan(0);
     }
 
     public void salvar(Livro livro) {
@@ -39,11 +48,14 @@ public class LivroService {
     }
 
     public void excluir(Long id) {
+        if (emprestimoRepository.existsByLivroId(id)) {
+            throw new RegraNegocioException("Livro com empréstimos não pode ser excluído");
+        }
         livroRepository.deleteById(id);
     }
 
     public List<Livro> buscar(String titulo, Long categoriaId) {
-        if (categoriaId != null){
+        if (categoriaId != null) {
             return livroRepository.findByCategoriaIdOrderByTituloAsc(categoriaId);
         }
 

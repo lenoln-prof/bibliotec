@@ -1,5 +1,6 @@
 package br.escola.bibliotec.controller.web;
 
+import br.escola.bibliotec.exception.RegraNegocioException;
 import br.escola.bibliotec.model.Categoria;
 import br.escola.bibliotec.model.Livro;
 import br.escola.bibliotec.service.CategoriaService;
@@ -51,7 +52,7 @@ public class LivroController {
             resultado.rejectValue("categoria.id", "categoria.obrigatoria",
                     "Escolha uma categoria");
         }
-        if (livroService.isbnJaExiste(livro)){
+        if (livroService.isbnJaExiste(livro)) {
             resultado.rejectValue("isbn", "isbn.duplicado",
                     "Livro com ISBN já cadastrado.");
         }
@@ -88,10 +89,16 @@ public class LivroController {
 
     @PostMapping("/{id}/excluir")
     public String excluir(@PathVariable Long id,
-                          RedirectAttributes redirectAttributes){
-        livroService.excluir(id);
-        redirectAttributes.addFlashAttribute("mensagem", "Livro excluído com sucesso!");
-        return  "redirect:/livros";
+                          RedirectAttributes redirectAttributes) {
+        try {
+            livroService.excluir(id);
+            redirectAttributes.addFlashAttribute("mensagem", "Livro excluído com sucesso!");
+            return "redirect:/livros";
+        } catch (RegraNegocioException ex) {
+            redirectAttributes.addFlashAttribute("erro", ex.getMessage());
+            return "redirect:/livros";
+        }
+
     }
 
 }

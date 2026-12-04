@@ -10,8 +10,6 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.util.Optional;
-
 @Controller
 @RequestMapping("/leitores")
 public class LeitorController {
@@ -22,17 +20,10 @@ public class LeitorController {
     }
 
     @GetMapping
-    public String listar(
-            @RequestParam(required = false) String nome,
-            @RequestParam(required = false) TipoLeitor tipo,
-            Model model) {
-
-        model.addAttribute("nome", nome);
-        model.addAttribute("tipos", tipos());
-        model.addAttribute("tipo", tipo);
-
-        model.addAttribute("leitores", leitorService.buscar(nome, tipo));
-
+    public String listar(Model model) {
+        var leitores = leitorService.listarTodos();
+        model.addAttribute("leitores", leitores);
+        model.addAttribute("quantidade", leitorService.emprestimosAtivos(leitores));
         return "leitores/lista";
     }
 
@@ -64,24 +55,6 @@ public class LeitorController {
         return "redirect:/leitores";
     }
 
-    @GetMapping("/{id}/editar")
-    public String editar(@PathVariable Long id, Model model) {
-        Optional<Leitor> leitor = leitorService.buscarPorId(id);
 
-        if (leitor.isEmpty()) {
-            return "redirect:/leitores";
-        }
-
-        model.addAttribute("leitor", leitor.get());
-        return "leitores/form";
-    }
-
-    @PostMapping("/{id}/excluir")
-    public String excluir(@PathVariable Long id,
-                          RedirectAttributes redirectAttributes){
-        leitorService.excluir(id);
-        redirectAttributes.addFlashAttribute("mensagem", "Leitor excluído com sucesso!");
-        return  "redirect:/leitores";
-    }
 
 }

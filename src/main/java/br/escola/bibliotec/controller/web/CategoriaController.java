@@ -37,7 +37,7 @@ public class CategoriaController {
     public String salvar(@Valid @ModelAttribute("categoria") Categoria categoria,
                          BindingResult resultado,
                          RedirectAttributes redirectAttributes) {
-        if (categoriaService.nomeJaExiste(categoria)){
+        if (categoriaService.nomeJaExiste(categoria)) {
             resultado.rejectValue("nome", "nome.duplicado", "Categoria já existe.");
             return "categorias/form";
         }
@@ -65,14 +65,14 @@ public class CategoriaController {
 
     @PostMapping("/{id}/excluir")
     public String excluir(@PathVariable Long id,
-                          RedirectAttributes redirectAttributes){
+                          RedirectAttributes redirectAttributes) {
         if (categoriaService.possuiLivros(id)) {
             redirectAttributes.addFlashAttribute("erro", "Não é possível excluir: existem livros nesta categoria.");
-            return  "redirect:/categorias";
+            return "redirect:/categorias";
         }
         categoriaService.excluir(id);
         redirectAttributes.addFlashAttribute("mensagem", "Categoria excluída com sucesso!");
-        return  "redirect:/categorias";
+        return "redirect:/categorias";
     }
 
 }
