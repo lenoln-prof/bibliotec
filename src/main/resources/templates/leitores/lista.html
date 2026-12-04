@@ -5,20 +5,7 @@
 <p class="barra">
     <a class="botao" th:href="@{/leitores/novo}">Novo leitor</a>
 </p>
-<form class="busca" method="get" th:action="@{/leitores}">
-    <input type="text" name="nome" th:value="${nome}" placeholder="Buscar por nome">
-    <select id="tipo" name="tipo">
-        <option value="">Tipos</option>
-        <option th:each="t : ${tipos}"
-                th:value="${t}"
-                th:selected="${t == tipo}"
-                th:text="${t.rotulo}">Aluno</option>
-    </select>
 
-    <button type="submit" class="botao">Buscar</button>
-    <a class="botao botao-secundario" th:href="@{/leitores}">Limpar</a>
-
-</form>
 <p class="mensagem" th:if="${mensagem}" th:text="${mensagem}">Mensagem</p>
 <p class="vazio" th:if="${#lists.isEmpty(leitores)}">Nenhum leitor encontrado.</p>
 
@@ -30,6 +17,7 @@
         <th scope="col">Nome</th>
         <th scope="col">Matrícula</th>
         <th scope="col">E-mail</th>
+        <th scope="col">Empréstimos Ativos</th>
         <th scope="col">Tipo</th>
         <th scope="col">Ações</th>
     </tr>
@@ -40,6 +28,7 @@
         <td th:text="${leitor.nome}">Nome de exemplo</td>
         <td th:text="${leitor.matricula}">2026001</td>
         <td th:text="${leitor.email}">leitor@escola.br</td>
+        <td th:text="${quantidade[leitor.id]}" style="text-align: center">1</td>
         <td th:text="${leitor.tipo.rotulo}">Aluno</td>
         <td class="acoes">
             <a class="botao botao-pequeno" th:href="@{/leitores/{id}/editar(id=${leitor.id})}">Editar</a>

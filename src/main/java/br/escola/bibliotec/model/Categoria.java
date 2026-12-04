@@ -8,7 +8,8 @@ import jakarta.validation.constraints.Size;
 @Table(name = "categoria")
 public class Categoria {
 
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false, unique = true, length = 60)

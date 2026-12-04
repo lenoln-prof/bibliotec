@@ -6,7 +6,7 @@
 <form class="formulario" th:action="@{/categorias}"
       th:object="${categoria}" method="post">
     <div th:if="${#fields.hasAnyErrors()}">
-        <ul style="margin-left: -20px;" >
+        <ul style="margin-left: -20px;">
             <li class="erro" th:each="erro : ${#fields.allErrors()}" th:text="${erro}"></li>
         </ul>
     </div>

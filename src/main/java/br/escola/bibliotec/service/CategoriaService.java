@@ -44,10 +44,10 @@ public class CategoriaService {
 
         return categoriaRepository.findByNomeIgnoreCase(nome).filter(
                 existe -> !existe.getId().equals(categoria.getId())
-                ).isPresent();
+        ).isPresent();
     }
 
-    public boolean possuiLivros(Long id){
+    public boolean possuiLivros(Long id) {
         System.out.println(id);
 
         return livroRepository.existsByCategoriaId(id);

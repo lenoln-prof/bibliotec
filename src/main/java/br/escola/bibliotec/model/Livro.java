@@ -12,7 +12,8 @@ import jakarta.validation.constraints.Size;
 @Table(name = "livro")
 public class Livro {
 
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false, length = 150)
